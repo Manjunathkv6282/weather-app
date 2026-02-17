@@ -3,7 +3,7 @@ import axios from "axios";
 import bodyParser from "body-parser";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 // PASTE YOUR API KEY HERE
 const API_KEY = "3f7987bd7620c76ef4f154a2f806b3e6"; 
