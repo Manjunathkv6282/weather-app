@@ -1,54 +1,71 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <title>Random Api Secrets</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Titan+One&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="styles/main.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-App</title>
+    <link rel="icon" type="image/jpeg" href="/images/Weather icon.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/main.css">
+    
 </head>
+<body class="<%= weather ? weather.category : 'default' %>">
+    
+    <div class="ios-container">
+        
+        <form action="/" method="POST" class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" name="city" placeholder="Search for a city" autocomplete="off">
+        </form>
 
-<body>
- <div class="container">
-  <div class="box">
-  <h1>secret of user1</h1>
-  <div class="card">
-    <p>
-      <%= secret %>
-    </p>
-  </div>
-  <p class="user">
-    <%= user %>
-  </p>
-  </div>
+        <% if (weather) { %>
+            <div class="weather-main">
+                <h1 class="city-name"><%= weather.name %></h1>
+                <div class="temp-big"><%= weather.temp %>°</div>
+                <div class="condition"><%= weather.description %></div>
+                <div class="high-low">H: <%= weather.temp + 2 %>°  L: <%= weather.temp - 2 %>°</div>
+            </div>
 
-  <div class="box">
-  <h1>secret of user2</h1>
-  <div class="card">
-    <p>
-      <%= secret1 %>
-    </p>
-  </div>
-  <p class="user">
-    <%= user1 %>
-  </p>
-  </div>
-  <div class="box">
-  <h1>secret of user3</h1>
-  <div class="card">
-    <p>
-      <%= secret2 %>
-    </p>
-  </div>
-  <p class="user">
-    <%= user2 %>
-  </p>
-  </div>
+            <div class="details-grid">
+                
+                <div class="glass-card">
+                    <div class="card-header"><i class="fas fa-temperature-high"></i> FEELS LIKE</div>
+                    <div class="card-value"><%= weather.feels_like %>°</div>
+                    <div class="card-sub">Similar to actual</div>
+                </div>
 
-</div> 
+                <div class="glass-card">
+                    <div class="card-header"><i class="fas fa-tint"></i> HUMIDITY</div>
+                    <div class="card-value"><%= weather.humidity %>%</div>
+                    <div class="card-sub">The dew point is <%= weather.temp - 5 %>°</div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header"><i class="fas fa-wind"></i> WIND</div>
+                    <div class="card-value"><%= weather.wind %> <span class="unit">km/h</span></div>
+                    <div class="card-sub">Direction: NW</div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header"><i class="fas fa-tachometer-alt"></i> PRESSURE</div>
+                    <div class="card-value"><%= weather.pressure %> <span class="unit">hPa</span></div>
+                    <div class="card-sub">Steady</div>
+                </div>
+
+            </div>
+        <% } else if (error) { %>
+            <div class="error-msg">
+                <i class="fas fa-exclamation-circle"></i> <%= error %>
+            </div>
+        <% } else { %>
+            <div class="welcome-screen">
+                <h2>Weather</h2>
+                <p>Enter a city to start</p>
+            </div>
+        <% } %>
+
+    </div>
+
 </body>
-
 </html>

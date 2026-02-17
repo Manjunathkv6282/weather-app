@@ -1,133 +1,201 @@
-:root {
-  --card-height: 65vh;
-  --card-width: calc(var(--card-height) / 1.5);
-}
-
-.container {
-  display: flex;
-  gap: 50px; /* space between divs */
-}
-
-.box {
-  display: inline-block;
-  width: 48%;
-  vertical-align: top;
-
+/* --- RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif; /* Cleaner font */
 }
 
 body {
-  min-height: 100vh;
-  background: #212534;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  box-sizing: border-box;
-}
-h1 {
-  color: white;
-  font-size: 25px;
-  text-align: center;
-  font-family: "calibri", cursive;
-  margin-bottom: 20px;
-}
-.card {
-  background: url("../images/whisper-img.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: var(--card-width);
-  height: var(--card-height);
-  padding: 3px;
-  position: relative;
-  border-radius: 6px;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  display: flex;
-  font-size: 1.5em;
-  color: rgb(88 199 250 / 0%);
-  font-family: "Gloria Hallelujah", cursive;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a1a1a;
+    transition: background 0.8s ease-in-out;
 }
 
+/* --- CINEMATIC BACKGROUNDS --- */
+body.default { background: linear-gradient(135deg, #667db6, #0082c8, #0082c8, #667db6); }
+body.clear   { background: linear-gradient(to bottom, #2980b9, #6dd5fa, #ffffff); } 
+body.clouds  { background: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%); color: #333; }
+/* Note: For clouds, we switch text to dark (#333) so it's readable */
 
+body.rain    { background: linear-gradient(to bottom, #203a43, #2c5364); }
+body.snow    { background: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%); color: #333; }
+body.thunder { background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); }
 
-.card:hover {
-  color: rgb(0, 0, 0);
-  transition: color 1s;
+/* Handle Text Color for Light Backgrounds */
+body.clouds .ios-container, body.snow .ios-container {
+    color: #1a1a1a;
 }
-.card:hover:before,
-.card:hover:after {
-  animation: none;
-  opacity: 0;
+body.clouds .glass-card, body.snow .glass-card {
+    background: rgba(0, 0, 0, 0.05); /* Darker glass for light bg */
+    border: 1px solid rgba(0, 0, 0, 0.1);
 }
-
-.card::before {
-  content: "";
-  width: 104%;
-  height: 102%;
-  border-radius: 8px;
-  background-image: linear-gradient(
-    var(--rotate),
-    #5ddcff,
-    #3c67e3 43%,
-    #4e00c2
-  );
-  position: absolute;
-  z-index: -1;
-  top: -1%;
-  left: -2%;
-  animation: spin 2.5s linear infinite;
+body.clouds input, body.snow input {
+    background: rgba(0, 0, 0, 0.1);
+    color: #1a1a1a;
 }
-
-.card::after {
-  position: absolute;
-  content: "";
-  top: calc(var(--card-height) / 6);
-  left: 0;
-  right: 0;
-  z-index: -1;
-  height: 100%;
-  width: 100%;
-  margin: 0 auto;
-  transform: scale(0.8);
-  filter: blur(calc(var(--card-height) / 6));
-  background-image: linear-gradient(
-    var(--rotate),
-    #5ddcff,
-    #3c67e3 43%,
-    #4e00c2
-  );
-  opacity: 1;
-  transition: opacity 0.5s;
-  animation: spin 2.5s linear infinite;
+body.clouds input::placeholder, body.snow input::placeholder {
+    color: rgba(0, 0, 0, 0.5);
 }
-@property --rotate {
-  syntax: "<angle>";
-  initial-value: 132deg;
-  inherits: false;
+body.clouds .search-icon, body.snow .search-icon {
+    color: rgba(0, 0, 0, 0.5);
 }
 
-@keyframes spin {
-  0% {
-    --rotate: 0deg;
-  }
-  100% {
-    --rotate: 360deg;
-  }
+/* --- MAIN PHONE CONTAINER --- */
+.ios-container {
+    width: 360px;
+    height: 700px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px); /* Stronger blur */
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    position: relative;
+    overflow: hidden;
 }
 
-a {
-  color: #212534;
-  text-decoration: none;
-  font-family: sans-serif;
-  font-weight: bold;
-  margin-top: 2rem;
+/* --- SEARCH BAR --- */
+.search-bar {
+    position: relative;
+    margin-bottom: 40px;
 }
 
-.user {
-  color: white;
-  font-size: 24px;
-  font-family: "Titan One", cursive;
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    transition: background 0.3s;
 }
+
+.search-bar input:focus {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.search-bar input::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* --- MAIN WEATHER INFO --- */
+.weather-main {
+    text-align: center;
+    flex-grow: 1; /* Pushes details to bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.city-name {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.temp-big {
+    font-size: 6.5rem;
+    font-weight: 200;
+    letter-spacing: -4px;
+    line-height: 1;
+    margin: 10px 0;
+}
+
+.condition {
+    font-size: 1.2rem;
+    text-transform: capitalize;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+.high-low {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* --- DETAILS GRID --- */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: auto; /* Sticks to bottom */
+    padding-bottom: 20px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100px;
+    transition: transform 0.2s;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.card-value .unit {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-left: 2px;
+}
+
+.card-sub {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-top: auto; /* Pushes to bottom of card */
+}
+
+/* --- UTILS --- */
+.error-msg {
+    background: rgba(255, 59, 48, 0.8); /* Apple Red */
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+::-webkit-scrollbar { width: 0; }
